@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Enrique K Chan | Portfolio Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Google+Sans+Text:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --sidebar-bg: #1e1f20;
+        --sidebar-hover: rgba(255, 255, 255, 0.05);
+        --sidebar-text: #e3e3e3;
+        --sidebar-text-secondary: #9aa0a6;
+        --main-bg: #0a0a0c;
+        --chat-bg: #1e1f20;
+        --input-bg: rgba(30, 31, 32, 0.8);
+        --border-color: rgba(255, 255, 255, 0.08);
+        --accent-blue: #8ab4f8;
+        --accent-purple: #c58af9;
+        --text-primary: #e3e3e3;
+        --text-secondary: #9aa0a6;
+        --gemini-gradient: linear-gradient(135deg, #4285f4 0%, #8ab4f8 50%, #c58af9 100%);
+        --glass-bg: rgba(30, 31, 32, 0.7);
+        --glass-border: rgba(255, 255, 255, 0.1);
+      }
+
+      body.light-mode {
+        --sidebar-bg: #f8f9fa;
+        --sidebar-hover: rgba(0, 0, 0, 0.03);
+        --sidebar-text: #202124;
+        --sidebar-text-secondary: #5f6368;
+        --main-bg: #ffffff;
+        --chat-bg: #f8f9fa;
+        --input-bg: #f1f3f4;
+        --border-color: #dadce0;
+        --accent-blue: #1a73e8;
+        --accent-purple: #9334e6;
+        --text-primary: #202124;
+        --text-secondary: #5f6368;
+        --gemini-gradient: linear-gradient(135deg, #1a73e8 0%, #4285f4 50%, #9334e6 100%);
+        --glass-bg: rgba(248, 249, 250, 0.8);
+        --glass-border: rgba(0, 0, 0, 0.1);
+      }
+      body {
+        font-family: "Google Sans Text", "Google Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--main-bg);
+        color: var(--text-primary);
+        height: 100vh;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 280px;
+        background: var(--sidebar-bg);
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid var(--border-color);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 10;
+      }
+
+      .sidebar-header {
+        padding: 24px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .sidebar-header-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .sidebar-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 500;
+        color: var(--sidebar-text);
+        letter-spacing: -0.2px;
+      }
+
+      .sidebar-logo .gemini-icon {
+        width: 32px;
+        height: 32px;
+        background: var(--gemini-gradient);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
+        overflow: hidden;
+      }
+
+      .sidebar-logo .gemini-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .sidebar-logo .gemini-icon span {
+        font-size: 16px;
+        color: white;
+      }
+
+      .new-chat-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        margin: 8px 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        color: var(--sidebar-text);
+        cursor: pointer;
+        font-size: 14px;
+        font-family: inherit;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      .new-chat-btn:hover {
+        background: var(--sidebar-hover);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-1px);
+      }
+
+      .sidebar-section {
+        padding: 8px 0;
+      }
+
+      .sidebar-section-title {
+        padding: 8px 16px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--sidebar-text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.6;
+      }
+
+      .sidebar-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 16px;
+        color: var(--sidebar-text);
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.2s;
+        border-radius: 0 20px 20px 0;
+        margin-right: 12px;
+      }
+
+      .sidebar-item:hover {
+        background: var(--sidebar-hover);
+        color: white;
+      }
+
+      .sidebar-item.active {
+        background: rgba(138, 180, 248, 0.1);
+        color: var(--accent-blue);
+      }
+
+      .sidebar-item.active .material-symbols-outlined {
+        color: var(--accent-blue);
+      }
+
+      .sidebar-item .material-symbols-outlined {
+        font-size: 20px;
+        color: var(--sidebar-text-secondary);
+        transition: color 0.2s;
+      }
+
+      .sidebar-spacer {
+        flex: 1;
+      }
+
+      .sidebar-footer {
+        padding: 16px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .user-profile:hover {
+        background: var(--sidebar-hover);
+      }
+
+      .user-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #5f6368;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .user-info {
+        flex: 1;
+      }
+
+      .user-name {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .user-email {
+        font-size: 12px;
+        color: var(--sidebar-text-secondary);
+      }
+
+      /* Main Content */
+      .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: var(--main-bg);
+        position: relative;
+        min-height: 0;
+      }
+
+      /* Animated background gradient or subtle effect */
+      .main-content::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 300px;
+        background: radial-gradient(circle at top left, rgba(66, 133, 244, 0.05) 0%, transparent 70%);
+        pointer-events: none;
+      }
+
+      .main-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+        background: rgba(10, 10, 12, 0.8);
+        z-index: 5;
+      }
+
+      .model-selector {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      .model-selector:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .header-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: transparent;
+        border: 1px solid transparent;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .header-btn:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        border-color: var(--border-color);
+      }
+
+      /* Chat Area */
+      .chat-area {
+        flex: 1;
+        overflow-y: auto;
+        padding: 40px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        scroll-behavior: smooth;
+      }
+
+      .welcome-screen {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100%;
+        text-align: center;
+        gap: 24px;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      .welcome-logo {
+        width: 64px;
+        height: 64px;
+        background: var(--gemini-gradient);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 32px rgba(66, 133, 244, 0.3);
+        margin-bottom: 8px;
+      }
+
+      .welcome-logo .material-symbols-outlined {
+        font-size: 32px;
+        color: white;
+      }
+
+      .welcome-title {
+        font-size: 40px;
+        font-weight: 500;
+        color: white;
+        letter-spacing: -1px;
+      }
+
+      .welcome-subtitle {
+        font-size: 18px;
+        color: var(--text-secondary);
+        max-width: 500px;
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+
+      .suggestion-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      .suggestion-chip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        color: var(--text-primary);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .suggestion-chip:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .suggestion-chip .material-symbols-outlined {
+        font-size: 20px;
+        color: var(--accent-blue);
+      }
+
+      /* Messages */
+      .message {
+        display: flex;
+        gap: 20px;
+        max-width: 850px;
+        margin: 0 auto;
+        width: 100%;
+        animation: fadeIn 0.4s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .message-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 4px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .message.user .message-avatar {
+        background: #5f6368;
+        font-size: 14px;
+        font-weight: 600;
+        color: white;
+      }
+
+      .message.assistant .message-avatar {
+        background: var(--gemini-gradient);
+      }
+
+      .message.assistant .message-avatar .material-symbols-outlined {
+        font-size: 20px;
+        color: white;
+      }
+
+      .message-content {
+        flex: 1;
+        position: relative;
+      }
+
+      .message-sender {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .message-text {
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--text-primary);
+        background: rgba(255, 255, 255, 0.03);
+        padding: 16px 20px;
+        border-radius: 20px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(8px);
+      }
+
+      .message.user .message-text {
+        background: rgba(66, 133, 244, 0.1);
+        border-color: rgba(66, 133, 244, 0.2);
+        margin-left: auto;
+        max-width: max-content;
+      }
+
+      .message-text p {
+        margin-bottom: 12px;
+      }
+
+      .message-text p:last-child {
+        margin-bottom: 0;
+      }
+
+      .message-text strong {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .message-text em {
+        font-style: italic;
+      }
+
+      .message-text code {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: 'Roboto Mono', monospace;
+        font-size: 0.9em;
+      }
+
+      .message-text ul,
+      .message-text ol {
+        margin: 8px 0;
+        padding-left: 24px;
+      }
+
+      .message-text li {
+        margin-bottom: 4px;
+      }
+
+      .message-text br {
+        display: block;
+        content: "";
+        margin-top: 4px;
+      }
+
+      /* A2UI Container for inline components */
+      .a2ui-container {
+        margin-top: 20px;
+        padding: 24px;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 24px;
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(4px);
+      }
+
+      /* Source attribution styling */
+      .source-attribution {
+        margin-top: 16px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border-color);
+        font-size: 11px;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .source-attribution .source-label {
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        opacity: 0.5;
+      }
+
+      .source-attribution .source-link {
+        color: var(--accent-blue);
+        text-decoration: none;
+        transition: all 0.2s;
+        font-weight: 500;
+      }
+
+      .source-attribution .source-link:hover {
+        opacity: 0.8;
+        text-decoration: underline;
+      }
+
+      /* Processing placeholder */
+      .processing-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 16px;
+        border: 1px dashed var(--border-color);
+        margin-top: 16px;
+      }
+
+      .processing-card .spinner {
+        width: 24px;
+        height: 24px;
+        border: 2px solid var(--border-color);
+        border-top-color: var(--accent-blue);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Prompt Ticker */
+      .prompt-ticker-container {
+        padding: 0 12px;
+        margin-top: 32px;
+        margin-bottom: 12px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .prompt-ticker {
+        background: linear-gradient(135deg, rgba(66, 133, 244, 0.1), rgba(161, 0, 255, 0.1));
+        border: 1px solid rgba(138, 180, 248, 0.2);
+        border-radius: 16px;
+        padding: 16px 24px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        animation: pulse-glow 3s infinite ease-in-out;
+        width: 100%;
+        max-width: 450px;
+        text-align: center;
+      }
+
+      .prompt-ticker:hover {
+        background: rgba(138, 180, 248, 0.15);
+        border-color: var(--accent-blue);
+        transform: translateY(-2px);
+      }
+
+      .prompt-ticker-label {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--accent-blue);
+        opacity: 0.8;
+      }
+
+      .prompt-ticker-text {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--sidebar-text);
+        line-height: 1.4;
+      }
+
+      @keyframes pulse-glow {
+        0% { box-shadow: 0 0 5px rgba(66, 133, 244, 0.1); }
+        50% { box-shadow: 0 0 15px rgba(66, 133, 244, 0.3); border-color: rgba(66, 133, 244, 0.4); }
+        100% { box-shadow: 0 0 5px rgba(66, 133, 244, 0.1); }
+      }
+
+      .processing-card .text {
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
+
+      #recent-chats-container {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        max-height: 250px;
+        overflow-y: auto;
+      }
+
+      #recent-chats-container .sidebar-item {
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+
+      .sidebar-section-title {
+        padding: 0 16px;
+        margin-bottom: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--sidebar-text-secondary);
+      }
+
+      .a2ui-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 4px 16px;
+      }
+
+      .a2ui-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--sidebar-hover);
+        color: var(--sidebar-text-secondary);
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        text-decoration: none;
+      }
+
+      .a2ui-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--accent-blue);
+        transform: translateY(-2px);
+      }
+
+      .a2ui-link svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Input Area */
+      .input-area {
+        padding: 16px 24px 24px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .input-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .input-wrapper {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        padding: 12px 16px;
+        background: var(--input-bg);
+        border-radius: 24px;
+        border: 1px solid var(--border-color);
+      }
+
+      .input-wrapper:focus-within {
+        border-color: var(--accent-blue);
+      }
+
+      .input-actions-left {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .input-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: transparent;
+        border: none;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .input-btn:hover {
+        background: var(--sidebar-hover);
+      }
+
+      .input-btn.recording {
+        color: #ea4335;
+        animation: pulse 1.5s infinite;
+      }
+
+      @keyframes pulse {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.15); opacity: 0.7; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      .chat-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--text-primary);
+        font-size: 15px;
+        font-family: inherit;
+        resize: none;
+        min-height: 24px;
+        max-height: 200px;
+        line-height: 1.5;
+      }
+
+      .chat-input::placeholder {
+        color: var(--text-secondary);
+      }
+
+      .send-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--accent-blue);
+        border: none;
+        color: #1e1f20;
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+
+      .send-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .input-footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        margin-top: 12px;
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+
+      /* Flashcard Row */
+      .flashcard-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      /* Audio/Video Card */
+      .media-card {
+        margin-top: 16px;
+        padding: 16px;
+        background: var(--chat-bg);
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+      }
+
+      .media-card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .media-card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: var(--gemini-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .media-card-icon .material-symbols-outlined {
+        font-size: 24px;
+        color: white;
+      }
+
+      .media-card-title {
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .media-card audio,
+      .media-card video {
+        width: 100%;
+        border-radius: 8px;
+        margin-top: 8px;
+      }
+
+      /* Typing indicator */
+      .typing-indicator {
+        display: flex;
+        gap: 4px;
+        padding: 8px 0;
+      }
+
+      .typing-indicator span {
+        width: 8px;
+        height: 8px;
+        background: var(--text-secondary);
+        border-radius: 50%;
+        animation: typing 1.4s infinite ease-in-out;
+      }
+
+      .typing-indicator span:nth-child(1) {
+        animation-delay: -0.32s;
+      }
+
+      .typing-indicator span:nth-child(2) {
+        animation-delay: -0.16s;
+      }
+
+      @keyframes typing {
+        0%,
+        80%,
+        100% {
+          transform: scale(0.8);
+          opacity: 0.5;
+        }
+        40% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* Hide welcome screen when there are messages */
+      .chat-area:has(.message) .welcome-screen {
+        display: none;
+      }
+
+      /* JSON Viewer Styles */
+      .json-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        background: transparent;
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+
+      .json-toggle-btn:hover {
+        background: var(--sidebar-hover);
+        color: var(--accent-blue);
+        border-color: var(--accent-blue);
+      }
+
+      .json-toggle-btn.active {
+        background: rgba(138, 180, 248, 0.1);
+        color: var(--accent-blue);
+        border-color: var(--accent-blue);
+      }
+
+      .json-viewer {
+        display: none;
+        margin-top: 16px;
+        padding: 12px;
+        background: #000;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        font-family: 'Roboto Mono', monospace;
+        font-size: 12px;
+        color: #8ab4f8;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+
+      .json-viewer.show {
+        display: block;
+      }
+
+      body.light-mode .json-viewer {
+        background: #f1f3f4;
+        color: #1a73e8;
+        border-color: #dadce0;
+      }
+
+      .message-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        min-height: 28px;
+      }
+
+      .message-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        opacity: 0.3;
+        transition: opacity 0.2s;
+      }
+
+      .message:hover .message-actions {
+        opacity: 1;
+      }
+
+      /* A2UI Badge and Links */
+      .a2ui-badge {
+        margin-left: auto;
+      }
+
+      .a2ui-badge-icon {
+        display: inline-block;
+        padding: 3px 8px;
+        background: linear-gradient(135deg, rgba(197, 138, 249, 0.2) 0%, rgba(138, 180, 248, 0.2) 100%);
+        border: 1px solid rgba(197, 138, 249, 0.4);
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 600;
+        color: #c58af9;
+        letter-spacing: 0.5px;
+      }
+
+      .a2ui-links {
+        display: flex;
+        gap: 6px;
+        padding: 6px 8px;
+        margin-top: 8px;
+        background: rgba(197, 138, 249, 0.08);
+        border-radius: 8px;
+        border: 1px solid rgba(197, 138, 249, 0.15);
+      }
+
+      .a2ui-link {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 6px 8px;
+        background: transparent;
+        border-radius: 6px;
+        color: var(--sidebar-text-secondary);
+        text-decoration: none;
+        font-size: 11px;
+        transition: all 0.2s;
+      }
+
+      .a2ui-link:hover {
+        background: rgba(197, 138, 249, 0.15);
+        color: #c58af9;
+      }
+
+      .a2ui-link .material-symbols-outlined {
+        font-size: 14px;
+      }
+
+      /* Login Screen */
+      #login-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--main-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+      }
+
+      .login-container {
+        text-align: center;
+      }
+
+      .login-card {
+        background: var(--sidebar-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 48px;
+        max-width: 400px;
+      }
+
+      .login-logo {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 24px;
+        background: var(--gemini-gradient);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .login-logo .material-symbols-outlined {
+        font-size: 40px;
+        color: white;
+      }
+
+      .login-card h1 {
+        font-size: 24px;
+        font-weight: 500;
+        margin-bottom: 12px;
+        background: var(--gemini-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .login-subtitle {
+        color: var(--text-secondary);
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+
+      .login-restriction {
+        color: var(--accent-blue);
+        font-size: 12px;
+        margin-bottom: 24px;
+      }
+
+      .google-signin-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        padding: 12px 24px;
+        background: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #1f1f1f;
+        cursor: pointer;
+        transition: background 0.2s, box-shadow 0.2s;
+        font-family: inherit;
+      }
+
+      .google-signin-btn:hover {
+        background: #f8f9fa;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .google-signin-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .login-error {
+        color: #f87171;
+        font-size: 13px;
+        margin-top: 16px;
+        min-height: 20px;
+      }
+
+      /* Sign out button in header */
+      #sign-out-btn {
+        font-size: 12px;
+        padding: 6px 12px;
+        background: transparent;
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      #sign-out-btn:hover {
+        background: var(--sidebar-hover);
+      }
+
+      /* Announcement Banner */
+      .announcement-banner {
+        background: var(--gemini-gradient);
+        color: white;
+        padding: 10px 24px;
+        font-size: 14px;
+        font-weight: 500;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        position: relative;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .announcement-banner .material-symbols-outlined {
+        font-size: 20px;
+        animation: pulse 2s infinite ease-in-out;
+      }
+
+      @keyframes pulse {
+        0% { transform: scale(1); opacity: 0.8; }
+        50% { transform: scale(1.2); opacity: 1; }
+        100% { transform: scale(1); opacity: 0.8; }
+      }
+
+      /* Adjust app container for banner */
+      .app-container {
+        display: flex;
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+        min-height: 0;
+      }
+
+      .sidebar {
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      /* Webkit scrollbar for sidebar */
+      .sidebar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .sidebar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .sidebar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+      }
+      .sidebar:hover::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+      }
+
+      /* Modal Styles */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+      .modal-overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .modal-content {
+        background: var(--chat-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 28px;
+        width: 90%;
+        max-width: 800px;
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 40px;
+        position: relative;
+        transform: scale(0.9);
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+      }
+      .modal-overlay.active .modal-content {
+        transform: scale(1);
+      }
+      .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border: none;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+      }
+      .modal-close:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: rotate(90deg);
+      }
+      .modal-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .modal-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+      }
+      .modal-title {
+        font-size: 28px;
+        font-weight: 700;
+        background: var(--gemini-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 12px;
+      }
+      .modal-subtitle {
+        color: var(--text-secondary);
+        font-size: 16px;
+      }
+      .comic-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 20px;
+      }
+      .comic-item {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+        padding: 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .comic-item:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: var(--accent-blue);
+        transform: translateY(-5px);
+      }
+      .comic-thumb {
+        width: 100%;
+        aspect-ratio: 3/4;
+        background: #111;
+        border-radius: 10px;
+        margin-bottom: 12px;
+        object-fit: cover;
+      }
+      .comic-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+      .modal-footer {
+        margin-top: 40px;
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-color);
+      }
+      .modal-footer p {
+        font-size: 13px;
+        color: var(--text-secondary);
+        opacity: 0.7;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Announcement Banner -->
+    <div class="announcement-banner">
+      <span class="material-symbols-outlined">event</span>
+      <span>
+        <strong>Cloud Next '26:</strong> Enrique will be presenting at Cloud Next '26, April 22-24 at Mandalay Bay, Las
+        Vegas!
+        Solution Talk: <em>Architecting AI Agents at Scale</em>. See you there! 🎲
+      </span>
+    </div>
+
+    <div class="app-container" id="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-header-row">
+            <div class="sidebar-logo">
+              <span class="material-symbols-outlined gemini-icon" style="color: var(--accent-blue);">auto_awesome</span>
+              <span>Enrique K Chan</span>
+            </div>
+          </div>
+          <!-- Professional Links -->
+          <div class="a2ui-links">
+            <a href="https://github.com/enriquekalven/portfolio-agent" class="a2ui-link" target="_blank" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+            <a href="https://enriquekchan.web.app/#about" class="a2ui-link" target="_blank" title="My Website">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1 17.93c-3.947-.468-7-3.844-7-7.93 0-.41.033-.812.096-1.204l4.904 4.904v1.03c0 .552.448 1 1 1v2.2zm7.65-4.57c-.16-.3-.47-.43-.75-.43h-2.9v-2c0-.55-.45-1-1-1h-4v-2c0-.55-.45-1-1-1h-1.12c-.22 0-.43-.09-.58-.25l-1.05-1.05c-.16-.16-.25-.37-.25-.59v-1.1c0-.42.26-.79.65-.93a8.95 8.95 0 0 1 7.15 1.58c.2.14.35.34.43.57l.63 1.88c.1.3.01.62-.22.84l-1.42 1.42c-.22.22-.32.54-.22.84l.63 1.88c.1.3.4.52.75.52h.9c.35 0 .65.22.75.52l.63 1.88c.1.3-.01.62-.22.84z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/enriquechan/" class="a2ui-link" target="_blank" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.981 0 1.775-.773 1.775-1.729V1.729C24 .774 23.206 0 22.225 0z"/></svg>
+            </a>
+            <a href="https://medium.com/@enriq" class="a2ui-link" target="_blank" title="Medium">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 11-13.6 0 6.8 6.8 0 0113.6 0zM19.07 12c0 3.412-1.527 6.178-3.41 6.178S12.25 15.412 12.25 12s1.527-6.178 3.41-6.178S19.07 8.588 19.07 12zM24 12c0 3.103-.49 5.62-1.093 5.62s-1.093-2.517-1.093-5.62.49-5.62 1.093-5.62S24 8.897 24 12z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@enriquekchan" class="a2ui-link" target="_blank" title="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <button class="new-chat-btn" id="new-chat-btn">
+          <span class="material-symbols-outlined">add</span>
+          New chat
+        </button>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Recent Chats</div>
+          <div id="recent-chats-container">
+            <div class="sidebar-item active">
+              <span class="material-symbols-outlined">chat_bubble_outline</span>
+              <span>Olympic AI Chatbot</span>
+            </div>
+            <div class="sidebar-item">
+              <span class="material-symbols-outlined">chat_bubble_outline</span>
+              <span>Agentic Workflows</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Gems</div>
+          <div class="sidebar-item" id="gem-historian" style="cursor: pointer;">
+            <span class="material-symbols-outlined">history_edu</span>
+            <span>Career Historian 📜</span>
+          </div>
+          <div class="sidebar-item" id="gem-matcher" style="cursor: pointer;">
+            <span class="material-symbols-outlined">target</span>
+            <span>Skill Matcher 🎯</span>
+          </div>
+          <div class="sidebar-item" id="gem-analyzer" style="cursor: pointer;">
+            <span class="material-symbols-outlined">analytics</span>
+            <span>Fit Analyzer 📊</span>
+          </div>
+          <div class="sidebar-item" id="gem-media" style="cursor: pointer;">
+            <span class="material-symbols-outlined">play_circle</span>
+            <span>Cinema Hub 🎬</span>
+          </div>
+          <div class="sidebar-item" id="gem-blogs" style="cursor: pointer;">
+            <span class="material-symbols-outlined">article</span>
+            <span>Insight Stream ✍️</span>
+          </div>
+          <div class="sidebar-item" id="gem-awards" style="cursor: pointer;">
+            <span class="material-symbols-outlined">emoji_events</span>
+            <span>Trophy Room 🏆</span>
+          </div>
+          <div class="sidebar-item" id="gem-certs" style="cursor: pointer;">
+            <span class="material-symbols-outlined">verified</span>
+            <span>Cloud Badge Wall ☁️</span>
+          </div>
+          <div class="sidebar-item" id="gem-speaker" style="cursor: pointer;">
+            <span class="material-symbols-outlined">mic_external_on</span>
+            <span>Stage Presence 🎤</span>
+          </div>
+          <div class="sidebar-item" id="gem-testimonials" style="cursor: pointer;">
+            <span class="material-symbols-outlined">favorite</span>
+            <span>Googler Vibes ✨</span>
+          </div>
+          <div class="sidebar-item" id="gem-gallery" style="cursor: pointer;">
+            <span class="material-symbols-outlined">collections</span>
+            <span>Hall of Mastery 🖼️</span>
+          </div>
+          <div class="sidebar-item" id="gem-comics" style="cursor: pointer; display: none; color: #ffab40; font-weight: 600;">
+            <span class="material-symbols-outlined">history_edu</span>
+            <span>Agentic Adventures 🕵️‍♂️</span>
+          </div>
+        </div>
+
+        <div class="sidebar-spacer"></div>
+
+
+        <div class="sidebar-footer">
+          <div class="user-profile">
+            <div class="user-avatar" style="overflow: hidden;">
+              <img src="/assets/hero.png" alt="Enrique K Chan" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="user-info">
+              <div class="user-name">Enrique K Chan</div>
+              <div class="user-email">Chat with my portfolio</div>
+            </div>
+            <button class="header-btn" id="profile-actions-btn" style="background: transparent; border: none; cursor: pointer; color: var(--text-secondary);">
+              <span class="material-symbols-outlined">more_vert</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="main-header">
+          <div class="model-selector">
+            <span class="material-symbols-outlined">auto_awesome</span>
+            <span>Gemini 2.5 Flash</span>
+            <span class="material-symbols-outlined">expand_more</span>
+          </div>
+          <div class="header-actions">
+            <button id="theme-toggle" class="header-btn" title="Toggle Light/Dark Mode">
+              <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+            </button>
+            <button class="header-btn" id="history-btn" title="Chat History">
+              <span class="material-symbols-outlined">history</span>
+            </button>
+            <button class="header-btn" id="more-actions-btn">
+              <span class="material-symbols-outlined">more_vert</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="chat-area" id="chatArea">
+          <div class="welcome-screen">
+            <div class="welcome-logo">
+              <span class="material-symbols-outlined">auto_awesome</span>
+            </div>
+            <h1 class="welcome-title">I'm Enrique's AI Agent</h1>
+            <p class="welcome-subtitle">
+              Based in Seattle, WA. Fluent in English, Spanish, and Cantonese (with a bit of Mandarin). Helping you explore Enrique's
+              career in AI, Cloud, and Data.
+            </p>
+            <div class="suggestion-chips">
+              <div class="suggestion-chip" data-prompt="Show me Enrique's career highlights as a sequential timeline">
+                <span class="material-symbols-outlined">history_edu</span>
+                <span>Career Historian</span>
+              </div>
+              <div class="suggestion-chip" data-prompt="How do Enrique's skills match a Senior AI role?">
+                <span class="material-symbols-outlined">target</span>
+                <span>Skill Matcher</span>
+              </div>
+              <div class="suggestion-chip" data-prompt="Analyze Enrique's fit for an AI Lead role">
+                <span class="material-symbols-outlined">analytics</span>
+                <span>Fit Analyzer 📊</span>
+              </div>
+              <div class="suggestion-chip" data-prompt="Show me his top YouTube videos">
+                <span class="material-symbols-outlined">play_circle</span>
+                <span>Cinema Hub 🎬</span>
+              </div>
+              <div class="suggestion-chip" data-prompt="Show me some of his Medium blog posts">
+                <span class="material-symbols-outlined">article</span>
+                <span>Insight Stream ✍️</span>
+              </div>
+              <div class="suggestion-chip" data-prompt="List Enrique's major awards and hackathon wins">
+                <span class="material-symbols-outlined">emoji_events</span>
+                <span>Trophy Room 🏆</span>
+              </div>
+              <div class="suggestion-chip" data-prompt="Show Enrique's cloud certifications">
+                <span class="material-symbols-outlined">verified</span>
+                <span>Cloud Badge Wall ☁️</span>
+              </div>
+              <div class="suggestion-chip" data-prompt="Show Enrique's speaking engagements and keynotes">
+                <span class="material-symbols-outlined">mic_external_on</span>
+                <span>Stage Presence 🎤</span>
+              </div>
+              <div class="suggestion-chip" data-prompt="Show me a gallery of your work and highlights">
+                <span class="material-symbols-outlined">collections</span>
+                <span>Hall of Mastery 🖼️</span>
+              </div>
+            </div>
+<!-- Prompt Ticker -->
+<div class="prompt-ticker-container">
+  <div class="prompt-ticker" id="prompt-ticker">
+    <div class="prompt-ticker-label">Ask me about...</div>
+    <div class="prompt-ticker-text" id="prompt-ticker-text">Show me photos in bubble heads</div>
+  </div>
+</div>
+          </div>
+        </div>
+
+        <div class="input-area">
+          <div class="input-container">
+            <div class="input-wrapper">
+              <div class="input-actions-left">
+                <button class="input-btn">
+                  <span class="material-symbols-outlined">add_circle</span>
+                </button>
+              </div>
+              <textarea
+                class="chat-input"
+                id="chatInput"
+                placeholder="Message Enrique's Agent... (Try: 'Show me your Olympians experience' or 'What awards have you won?')"
+                rows="1"
+              ></textarea>
+              <button class="input-btn" id="mic-btn" title="Voice Search">
+                <span class="material-symbols-outlined">mic</span>
+              </button>
+              <button class="send-btn" id="sendBtn" disabled>
+                <span class="material-symbols-outlined">arrow_upward</span>
+              </button>
+            </div>
+            <div class="input-footer">
+              <span>Gemini may display inaccurate info, including about people, so double-check its responses.</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div id="easter-egg-hint"
+      style="position: fixed; bottom: 30px; right: 30px; cursor: pointer; font-size: 32px; z-index: 1000; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); transition: transform 0.3s; animation: pulse 2s infinite ease-in-out;"
+      title="Looking for a secret? Try the old school code or a triple-tap!">
+      🎁
+    </div>
+
+    <!-- Comic Modal -->
+    <div id="comic-modal" class="modal-overlay">
+      <div class="modal-content">
+        <button class="modal-close" id="modal-close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+        <div class="modal-header">
+          <div class="modal-icon">📂</div>
+          <h2 class="modal-title">UNLOCKED: THE AGENTIC ADVENTURES</h2>
+          <p class="modal-subtitle">You've discovered the Architect's Secret Files. Access the full series below.</p>
+        </div>
+        <div id="comic-list" class="comic-grid">
+          <!-- Comics will be injected here -->
+        </div>
+        <div class="modal-footer">
+          <p>Secret unlocked via Konami Code or Triple-Tap 🕵️‍♂️</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
